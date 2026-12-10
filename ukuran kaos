@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Ukuran Kaos Murid — S.A.T.U Islamic School</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <style>
+    /* Variabel warna terang bernuansa biru lembut & tipografi */
+    :root {
+      color-scheme: light;
+      --bg: #f4f9ff;
+      --fg: #0b2552;
+      --mut: #5b76a0;
+      --line: #cfe0f7;
+      --blue: #1d5fd6;
+      --deep: #103a86;
+      --soft: #e3effe;
+      --warn: #8a5200;
+      --bad: #b3261e;
+      --head: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 18% 12%, #cfe5ff 0, transparent 46%),
+        radial-gradient(circle at 85% 80%, #d3dcff 0, transparent 50%),
+        var(--bg);
+      background-attachment: fixed;
+      color: var(--fg);
+      font: 15px/1.5 Inter, system-ui, sans-serif;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    [hidden] { display: none !important; }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding-block: 14px 48px;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+    }
+
+    .bar > div {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 {
+      font-family: var(--head);
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+    h1 {
+      font-size: clamp(30px, 9vw, 46px);
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    h2 { font-size: 26px; font-weight: 800; }
+    h3 { font-size: 17px; }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    /* Elemen kaca biru berbentuk kotak dengan sudut membulat lembut */
+    .glass {
+      background: linear-gradient(145deg, #ffffffee, #eaf3ffb0 50%, #dcebffd0);
+      backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid #fff;
+      box-shadow:
+        0 18px 38px -14px #1d4ed840,
+        0 0 0 1px #c4dbf8a8,
+        inset 0 2px 3px #fff,
+        inset 0 -4px 10px #3b82f628;
+      transition: transform .32s cubic-bezier(.22, 1.35, .36, 1);
+    }
+    .glass:hover { transform: translateY(-3px) scale(1.02); }
+    .glass:active { transform: scale(.96); }
+
+    .pill {
+      border-radius: 14px;
+      padding: 8px 16px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .solid {
+      background: linear-gradient(145deg, #3b82f6, var(--deep));
+      color: #fff;
+      box-shadow: 0 14px 26px -12px #1d4ed8aa, inset 0 2px 3px #ffffff66;
+    }
+
+    .screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      animation: in .35s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    @keyframes in {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: none; opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+
+    .arab {
+      font: 700 24px Amiri, serif;
+      color: var(--blue);
+    }
+
+    .mut {
+      color: var(--mut);
+      font-size: 13px;
+    }
+
+    /* Pemicu Admin tersembunyi 4x ketuk: senyap & tanpa efek flash/kedip/focus */
+    .school-trigger {
+      margin-top: 28px;
+      padding: 8px 18px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--mut);
+      background: transparent;
+      border: 0;
+      user-select: none;
+      touch-action: manipulation;
+      transition: none !important;
+      animation: none !important;
+    }
+    .school-trigger:hover,
+    .school-trigger:active,
+    .school-trigger:focus,
+    .school-trigger:focus-visible {
+      background: transparent !important;
+      color: var(--mut) !important;
+      transform: none !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
+
+    .classes {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    @media (min-width: 620px) {
+      .classes { grid-template-columns: repeat(4, auto); }
+    }
+
+    /* Kartu kelas kotak bersudut membulat lembut */
+    .klass {
+      width: 132px;
+      height: 132px;
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .klass b {
+      font: 800 46px/1 var(--head);
+      color: var(--deep);
+    }
+    .klass small {
+      font-weight: 600;
+      color: var(--mut);
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--soft);
+      color: var(--deep);
+      border-radius: 12px;
+      padding: 4px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .names {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .name {
+      border-radius: 16px;
+      padding: 14px 22px;
+      font: 700 16px var(--head);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-wrap: anywhere;
+    }
+    .name.done {
+      background: linear-gradient(145deg, #dbeafe, #bfdbfe);
+      color: var(--deep);
+    }
+
+    .chk {
+      flex: none;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      font: 700 12px Inter, sans-serif;
+      padding: 2px 9px;
+    }
+
+    /* Kotak portal ukuran utama bersudut membulat lembut */
+    .portal {
+      width: 210px;
+      height: 210px;
+      border-radius: 34px;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 25%, #fff, #eef5ff 65%, #dbeafe);
+      box-shadow:
+        0 30px 60px -18px #1d4ed855,
+        0 0 0 1px var(--line),
+        inset 0 -8px 20px #3b82f62e;
+    }
+    .portal b {
+      font: 800 84px/1 var(--head);
+      color: var(--deep);
+    }
+    .portal small {
+      color: var(--mut);
+      font-weight: 600;
+      padding-inline: 14px;
+    }
+
+    /* Input Tinggi Badan & Berat Badan */
+    .measure-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+      max-width: 340px;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 20px;
+      background: #ffffffcc;
+      border: 1px solid #fff;
+      box-shadow: 0 12px 28px -12px #1d4ed826;
+    }
+
+    .measure-field {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      text-align: left;
+    }
+
+    .measure-field label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--mut);
+      padding-left: 4px;
+    }
+
+    .measure-input-wrap {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+    .measure-input-wrap:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px #1d5fd622;
+    }
+    .measure-input-wrap input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      font: 700 16px var(--head);
+      color: var(--deep);
+      outline: none;
+    }
+    .measure-input-wrap span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mut);
+      margin-left: 4px;
+    }
+
+    .auto-hint {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--blue);
+      min-height: 18px;
+    }
+    /* Tombol ukuran S, M, L, XL kotak bersudut membulat lembut */
+    .sizes {
+      display: grid;
+      grid-template-columns: repeat(2, 128px);
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (min-width: 440px) {
+      .sizes { grid-template-columns: repeat(4, 84px); gap: 10px; }
+    }
+
+    .size {
+      height: 92px;
+      border-radius: 22px;
+      font: 800 22px var(--head);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+    .size.sug {
+      border: 2px dashed var(--blue);
+    }
+    .size[aria-pressed="true"] {
+      background: linear-gradient(145deg, #3b82f6, var(--deep));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .size-dim {
+      font: 600 10px Inter, sans-serif;
+      opacity: .78;
+      margin-top: 2px;
+    }
+
+    .sug-badge {
+      font: 700 9px Inter, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-top: 2px;
+      opacity: .9;
+    }
+    @media (min-width: 420px) {
+      .sizes { grid-template-columns: repeat(4, 78px); }
+    }
+
+    .size {
+      height: 82px;
+      border-radius: 22px;
+      font: 800 24px var(--head);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .size.sug {
+      border: 2px dashed var(--blue);
+    }
+    .size[aria-pressed="true"] {
+      background: linear-gradient(145deg, #3b82f6, var(--deep));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .sug-badge {
+      font: 700 9px Inter, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-top: 2px;
+      opacity: .88;
+    }
+
+    .actions {
+      display: flex;
+      gap: 14px;
+      width: 100%;
+      max-width: 340px;
+      margin-top: 18px;
+    }
+    .actions button {
+      flex: 1;
+      padding: 14px;
+      border-radius: 16px;
+      font: 700 14px var(--head);
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: default;
+      transform: none;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .stats { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stats b {
+      font: 800 30px/1.1 var(--head);
+      color: var(--blue);
+    }
+    .stats .card { gap: 2px; }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .field {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      padding: 9px 12px;
+    }
+
+    .btn {
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      background: var(--soft);
+      color: var(--deep);
+    }
+    .btn.main {
+      background: var(--blue);
+      color: #fff;
+    }
+    .btn.danger {
+      background: #fdecea;
+      color: var(--bad);
+    }
+
+    .scroll { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    th {
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--mut);
+    }
+
+    textarea {
+      width: 100%;
+      font-size: 13px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: #0b255266;
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 5;
+    }
+    .modal form {
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+      box-shadow: 0 30px 60px -20px #0b255299;
+    }
+
+    #pin {
+      text-align: center;
+      font-size: 26px;
+      letter-spacing: .4em;
+    }
+
+    #toast {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      margin: auto;
+      width: fit-content;
+      max-width: calc(100% - 32px);
+      background: var(--deep);
+      color: #fff;
+      border-radius: 16px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 6;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <button id="back" class="glass pill" hidden></button>
+      <div id="util">
+        <button id="sfx" class="glass pill" aria-pressed="true">🔊 SFX</button>
+      </div>
+    </div>
+
+    <!-- Layar 1: Pilih Kelas -->
+    <main id="s1" class="screen">
+      <p class="arab" lang="ar" dir="rtl">أَهْلًا وَسَهْلًا</p>
+      <h1>Ahlan wa Sahlan</h1>
+      <h3>Pilih Ukuran Kaos</h3>
+      <p class="mut" id="hint">Silakan pilih kelas</p>
+      <div class="classes" id="classes"></div>
+      <button type="button" id="schoolTrigger" class="school-trigger" aria-label="S.A.T.U Islamic School">S.A.T.U Islamic School</button>
+    </main>
+
+    <!-- Layar 2: Pilih Nama Murid -->
+    <main id="s2" class="screen" hidden>
+      <span class="tag" id="kTag"></span>
+      <h2>Pilih Nama Ananda</h2>
+      <p class="mut" id="kProg"></p>
+      <div class="names" id="names"></div>
+    </main>
+
+    <!-- Layar 3: Input TB/BB & Pilih Ukuran S / M / L -->
+    <main id="s3" class="screen" hidden>
+      <span class="tag" id="uTag"></span>
+      <h2 id="uName"></h2>
+      <p class="mut" id="uInfo"></p>
+
+      <div class="portal">
+        <b id="big">?</b>
+        <small id="bigCap">Pilih ukuran</small>
+      </div>
+
+      <div class="measure-box">
+        <div class="measure-field">
+          <label for="inpTb">Tinggi Badan</label>
+          <div class="measure-input-wrap">
+            <input id="inpTb" type="number" inputmode="decimal" min="70" max="200" placeholder="125">
+            <span>cm</span>
+          </div>
+        </div>
+        <div class="measure-field">
+          <label for="inpBb">Berat Badan</label>
+          <div class="measure-input-wrap">
+            <input id="inpBb" type="number" inputmode="decimal" min="10" max="120" placeholder="24">
+            <span>kg</span>
+          </div>
+        </div>
+      </div>
+      <p class="auto-hint" id="autoHint"></p>
+
+      <div class="sizes" id="sizes"></div>
+      <div class="actions">
+        <button id="redo" class="glass">Ulangi</button>
+        <button id="ok" class="solid" disabled>Konfirmasi</button>
+      </div>
+    </main>
+
+    <!-- Layar 4: Konfirmasi Selesai -->
+    <main id="s4" class="screen" hidden>
+      <span class="tag">Ukuran berhasil disimpan</span>
+      <h2 id="dName"></h2>
+      <div class="portal">
+        <b id="dSize"></b>
+        <small id="dMeta">Size Anak</small>
+      </div>
+      <p class="mut">Jazakumullahu khairan</p>
+      <div class="actions">
+        <button id="finish" class="solid">SELESAI</button>
+      </div>
+    </main>
+
+    <!-- Panel Admin -->
+    <main id="adm" hidden style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <h2>Panel Admin Ukuran Kaos</h2>
+        <p class="mut">Rekap pesanan dan data murid (Ukuran: S, M, L, XL)</p>
+      </div>
+      <div class="stats" id="stats"></div>
+
+      <div class="card">
+        <div class="row">
+          <select id="fk" class="field" aria-label="Kelas"></select>
+          <select id="fs" class="field" aria-label="Status">
+            <option value="">Semua status</option>
+            <option value="1">Sudah mengisi</option>
+            <option value="0">Belum mengisi</option>
+          </select>
+          <input id="fq" class="field" type="search" placeholder="Cari nama murid" aria-label="Cari nama murid" style="flex:1 1 160px">
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>L/P</th>
+                <th>TB / BB</th>
+                <th>Ukuran</th>
+                <th>Waktu</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tb"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Rekap pesanan</h3>
+        <textarea id="txt" class="field" rows="11" readonly aria-label="Teks rekap"></textarea>
+        <div class="row">
+          <button id="copy" class="btn main">Salin rekap</button>
+          <button id="csv" class="btn">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Tambah atau impor murid</h3>
+        <p class="mut">Satu nama per baris.</p>
+        <div class="row">
+          <select id="aj" class="field" aria-label="Jenis kelamin">
+            <option value="L">Laki-laki</option>
+            <option value="P">Perempuan</option>
+          </select>
+          <select id="ak" class="field" aria-label="Kelas murid baru"></select>
+        </div>
+        <textarea id="an" class="field" rows="4" placeholder="Contoh:&#10;Ahmad Fauzan&#10;Aisyah Putri" aria-label="Daftar nama"></textarea>
+        <div class="row">
+          <button id="add" class="btn main">Simpan murid</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Pengaturan & Sinkronisasi Google Sheets</h3>
+        <p class="mut" id="gsStatusText">Status Cloud: Memeriksa koneksi...</p>
+        <div class="row">
+          <button type="button" id="syncGs" class="btn main">Sinkronkan / Uji Koneksi</button>
+          <input id="pinBaru" class="field" inputmode="numeric" maxlength="6" placeholder="PIN baru (4–6 angka)" aria-label="PIN baru">
+          <button type="button" id="setPin" class="btn">Ganti PIN</button>
+        </div>
+        <div class="row" id="resetRow"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal PIN Admin -->
+  <div id="modal" class="modal" hidden>
+    <form id="gate" class="card">
+      <h3>Akses Panel Admin</h3>
+      <p class="mut">Masukkan PIN administrator (default: 1234)</p>
+      <input id="pin" class="field" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="PIN">
+      <p id="pinErr" role="alert" style="color:var(--bad);font-size:13px;min-height:20px"></p>
+      <div class="row">
+        <button type="button" id="cancel" class="btn" style="flex:1">Batal</button>
+        <button type="submit" class="btn main" style="flex:1">Masuk</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" role="status" hidden></div>
+
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const el = (tag, cls, text) => {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text != null) node.textContent = text;
+        return node;
+      };
+      const SIZES = ['S', 'M', 'L', 'XL'];
+      const SIZE_SPEC = {
+        S: { usia: '7–9 th', ld: 39, pb: 54 },
+        M: { usia: '10–12 th', ld: 42, pb: 60 },
+        L: { usia: 'Remaja / Besar', ld: 45, pb: 64 },
+        XL: { usia: 'Ekstra Besar', ld: 48, pb: 68 }
+      };
+      const STORAGE_KEY = 'satu_kaos_murid_29_v5';
+      const PIN_KEY = 'satu_kaos_pin_v3';
+      const GAS_URL = 'https://script.google.com/macros/s/AKfycbzCudxLZdOYHePVlnA73YdeVRZ2Dux3p-65P7ecKFV4TE2I2-eJMBxBN12j8LOvSkoIfQ/exec';
+
+      // Seluruh 29 data siswa bawaan Kelas 1 sampai Kelas 4
+      const SEED_MURID = [
+        // Kelas 1 (3 siswa)
+        { id: 'k1-01', kelas: 1, nama: 'Muhammad Albirru', jk: 'L', saran: ['S'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k1-02', kelas: 1, nama: 'Ayesha Humaira Shanum', jk: 'P', saran: ['S'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k1-03', kelas: 1, nama: 'Fathimah Alula Yasmeen', jk: 'P', saran: ['S'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        // Kelas 2 (15 siswa)
+        { id: 'k2-01', kelas: 2, nama: 'Ahmad Hasan Jauhari', jk: 'L', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k2-02', kelas: 2, nama: 'Ahmad Malik Alhakimi', jk: 'L', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k2-03', kelas: 2, nama: 'Ammar', jk: 'L', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k2-04', kelas: 2, nama: 'Arshaka Rizki Uwais', jk: 'L', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k2-05', kelas: 2, nama: 'M. Arsena Hilmi', jk: 'L', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k2-06', kelas: 2, nama: 'M. Serhan', jk: 'L', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k2-07', kelas: 2, nama: 'Miqdad Arrasyid H', jk: 'L', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k2-08', kelas: 2, nama: 'Muhammad Zeva Aryan', jk: 'L', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k2-09', kelas: 2, nama: 'Musa Az Zubair', jk: 'L', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k2-10', kelas: 2, nama: 'Thalhah Abdurrahman', jk: 'L', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k2-11', kelas: 2, nama: 'Aisya Hasna Sofia', jk: 'P', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k2-12', kelas: 2, nama: 'Arsyila Husna', jk: 'P', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k2-13', kelas: 2, nama: 'Inara Syifa Salama', jk: 'P', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k2-14', kelas: 2, nama: 'Nusaiba Aqmarullayl', jk: 'P', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k2-15', kelas: 2, nama: 'Rufaidah Kumara Alghuroba', jk: 'P', saran: ['S', 'M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        // Kelas 3 (7 siswa)
+        { id: 'k3-01', kelas: 3, nama: 'Muhammad Nickhun Akbar', jk: 'L', saran: ['M', 'L'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k3-02', kelas: 3, nama: 'Annisa Tsabitah', jk: 'P', saran: ['M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k3-03', kelas: 3, nama: 'Ghaitsa Shaqueena', jk: 'P', saran: ['M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k3-04', kelas: 3, nama: 'Haniva Nadhira Ihsan', jk: 'P', saran: ['M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k3-05', kelas: 3, nama: 'Keana Nabila El Shanum', jk: 'P', saran: ['M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k3-06', kelas: 3, nama: 'Maryam Agniyya', jk: 'P', saran: ['M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k3-07', kelas: 3, nama: 'Shanum Almashyra', jk: 'P', saran: ['M'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        // Kelas 4 (4 siswa)
+        { id: 'k4-01', kelas: 4, nama: 'Fawwaz Abdurraqib', jk: 'L', saran: ['M', 'L'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k4-02', kelas: 4, nama: 'Salman Alfarizzy', jk: 'L', saran: ['M', 'L'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k4-03', kelas: 4, nama: 'Utara Alkauthar', jk: 'L', saran: ['M', 'L'], ukuran: '', tb: null, bb: null, waktu: 0 },
+        { id: 'k4-04', kelas: 4, nama: 'Cantigi Ufairah', jk: 'P', saran: ['M', 'L'], ukuran: '', tb: null, bb: null, waktu: 0 }
+      ];
+
+      const cloneSeed = () => SEED_MURID.map(m => ({ ...m, saran: [...m.saran] }));
+
+      let murid = [];
+      let pin = '1234';
+      let scr = 's1';
+      let kelas = 1;
+      let sid = null;
+      let pick = null;
+      let autoSize = null;
+      let done = null;
+      let confirmKey = null;
+      let sound = true;
+      let ac = null;
+      let tt = null;
+      let sheetConnected = false;
+      let schoolTapCount = 0;
+      let schoolTapTimer = null;
+
+      function saveLocal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(murid));
+          localStorage.setItem(PIN_KEY, pin);
+        } catch (e) {}
+      }
+
+      function loadLocal() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const p = localStorage.getItem(PIN_KEY);
+          if (p && /^\d{4,6}$/.test(p)) pin = p;
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) {
+              murid = parsed;
+              return;
+            }
+          }
+        } catch (e) {}
+        murid = cloneSeed();
+        saveLocal();
+      }
+
+      function beep(...notes) {
+        if (!sound) return;
+        try {
+          ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+          if (ac.state === 'suspended') ac.resume();
+          notes.forEach((freq, i) => {
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            const t = ac.currentTime + i * 0.06;
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.16, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(t);
+            osc.stop(t + 0.2);
+          });
+        } catch (e) {}
+      }
+
+      function toast(msg) {
+        const box = $('toast');
+        box.textContent = msg;
+        box.hidden = false;
+        clearTimeout(tt);
+        tt = setTimeout(() => { box.hidden = true; }, 3200);
+      }
+
+      // Perhitungan ukuran otomatis (S, M, L, XL) dengan S dimulai dari LD 39 × PB 54 cm
+      function hitungUkuranOtomatis(tb, bb) {
+        const hasTb = Number.isFinite(tb) && tb > 0;
+        const hasBb = Number.isFinite(bb) && bb > 0;
+        if (!hasTb && !hasBb) return null;
+        if ((hasTb && tb >= 148) || (hasBb && bb >= 43)) return 'XL';
+        if ((hasTb && tb >= 137 && tb <= 147) || (hasBb && bb >= 34 && bb <= 42)) return 'L';
+        if ((hasTb && tb >= 126 && tb <= 136) || (hasBb && bb >= 26 && bb <= 33)) return 'M';
+        return 'S';
+      }
+
+      const mapSaranKonveksi = list => (Array.isArray(list) ? list : [])
+        .map(s => ({ XXL: 'M' }[s] || s))
+        .filter((v, i, arr) => SIZES.includes(v) && arr.indexOf(v) === i);
+
+      const diKelas = k => murid
+        .filter(m => Number(m.kelas) === Number(k))
+        .sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+
+      const daftarKelas = () => [...new Set(murid.map(m => Number(m.kelas)))].sort((a, b) => a - b);
+      const isi = list => list.filter(m => m.ukuran).length;
+      const jenis = j => j === 'L' ? 'Laki-laki · lengan pendek' : 'Perempuan · lengan panjang';
+      const fWaktu = t => t
+        ? new Date(t).toLocaleString('id-ID', {
+            day: '2-digit',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit',
+            timeZone: 'Asia/Jakarta'
+          }) + ' WIB'
+        : '–';
+
+      function updateCloudBadge() {
+        const statusEl = $('gsStatusText');
+        if (!statusEl) return;
+        statusEl.textContent = sheetConnected
+          ? 'Status Cloud: Terhubung ke Google Sheets (Sinkron Otomatis)'
+          : 'Status Cloud: Mode Offline / Fallback Lokal (Klik Sinkronkan untuk cek ulang)';
+      }
+
+      async function syncFromSheet(silent = false) {
+        try {
+          const res = await fetch(GAS_URL, { method: 'GET', cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          sheetConnected = true;
+          if (data && typeof data.pin === 'string' && /^\d{4,6}$/.test(data.pin)) {
+            pin = data.pin;
+          }
+          if (data && Array.isArray(data.murid) && data.murid.length > 0) {
+            murid = data.murid;
+            saveLocal();
+          } else {
+            await postToSheet({ action: 'seed', murid });
+          }
+          updateCloudBadge();
+          if (scr !== 's4') render();
+          if (!silent) toast('Sinkronisasi Google Sheets berhasil.');
+          return true;
+        } catch (err) {
+          sheetConnected = false;
+          updateCloudBadge();
+          if (!silent) toast('Gagal terhubung ke Google Sheets, memakai data lokal.');
+          return false;
+        }
+      }
+
+      async function postToSheet(payload) {
+        try {
+          const res = await fetch(GAS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          sheetConnected = true;
+          if (data && Array.isArray(data.murid) && data.murid.length > 0) {
+            murid = data.murid;
+          }
+          if (data && typeof data.pin === 'string' && /^\d{4,6}$/.test(data.pin)) {
+            pin = data.pin;
+          }
+          saveLocal();
+          updateCloudBadge();
+          return true;
+        } catch (err) {
+          sheetConnected = false;
+          saveLocal();
+          updateCloudBadge();
+          return false;
+        }
+      }
+
+      function go(s) {
+        scr = s;
+        confirmKey = null;
+        render();
+        window.scrollTo(0, 0);
+      }
+
+      function render() {
+        ['s1', 's2', 's3', 's4', 'adm'].forEach(id => {
+          $(id).hidden = id !== scr;
+          if (id === 'adm') $(id).style.display = id === scr ? 'flex' : 'none';
+        });
+        $('back').hidden = scr === 's1' || scr === 's4';
+        $('back').textContent = {
+          s2: '← Kelas',
+          s3: '← Nama murid',
+          adm: '✕ Tutup admin'
+        }[scr] || '';
+        $('util').hidden = scr === 'adm';
+        ({ s1: home, s2: names, s3: ukuran, s4: selesai, adm: admin })[scr]();
+      }
+
+      function home() {
+        const listKelas = daftarKelas();
+        $('hint').textContent = murid.length
+          ? 'Silakan pilih kelas'
+          : 'Belum ada murid. Ketuk S.A.T.U Islamic School 4x untuk Admin.';
+        $('classes').replaceChildren(...listKelas.map(k => {
+          const a = diKelas(k);
+          const b = el('button', 'glass klass');
+          b.type = 'button';
+          b.setAttribute('aria-label', 'Kelas ' + k);
+          b.append(el('b', '', String(k)), el('small', '', isi(a) + '/' + a.length + ' terisi'));
+          b.onclick = () => {
+            beep(720, 1120);
+            kelas = k;
+            go('s2');
+          };
+          return b;
+        }));
+      }
+
+      function names() {
+        const a = diKelas(kelas);
+        $('kTag').textContent = 'Kelas ' + kelas;
+        $('kProg').textContent = isi(a) + ' dari ' + a.length + ' sudah memilih ukuran';
+        $('names').replaceChildren(...a.map(m => {
+          const b = el('button', 'glass name' + (m.ukuran ? ' done' : ''));
+          b.type = 'button';
+          b.append(el('span', '', m.nama));
+          if (m.ukuran) b.append(el('span', 'chk', '✓ ' + m.ukuran));
+          b.onclick = () => {
+            beep(587, 880);
+            if (m.ukuran) {
+              return toast(m.nama + ' sudah memilih Size ' + m.ukuran + '. Untuk ganti, hubungi guru.');
+            }
+            sid = m.id;
+            pick = null;
+            autoSize = null;
+            $('inpTb').value = '';
+            $('inpBb').value = '';
+            go('s3');
+          };
+          return b;
+        }));
+      }
+
+      function renderUkuranUI() {
+        const m = murid.find(x => x.id === sid);
+        if (!m) {
+          scr = 's2';
+          return render();
+        }
+        const saranList = mapSaranKonveksi(m.saran);
+        $('uTag').textContent = 'Kelas ' + m.kelas;
+        $('uName').textContent = m.nama;
+        const saranAwal = saranList.length
+          ? ' · patokan kelas: ' + saranList.join('/')
+          : '';
+        $('uInfo').textContent = jenis(m.jk) + saranAwal;
+
+        $('big').textContent = pick || '?';
+        const specPick = pick ? SIZE_SPEC[pick] : null;
+        $('bigCap').textContent = specPick
+          ? `LD ${specPick.ld} cm · PB ${specPick.pb} cm (${specPick.usia})`
+          : 'Isi TB/BB atau pilih ukuran';
+        $('ok').disabled = !pick;
+
+        if (autoSize) {
+          const sp = SIZE_SPEC[autoSize];
+          $('autoHint').textContent = `Rekomendasi TB/BB: Size ${autoSize} (LD ${sp.ld} × PB ${sp.pb} cm)`;
+        } else {
+          $('autoHint').textContent = 'Isi Tinggi & Berat Badan untuk ukuran otomatis S / M / L / XL';
+        }
+
+        const suggestedSet = new Set(autoSize ? [autoSize] : saranList);
+        $('sizes').replaceChildren(...SIZES.map(z => {
+          const isSug = suggestedSet.has(z);
+          const sp = SIZE_SPEC[z];
+          const b = el('button', 'glass size' + (isSug ? ' sug' : ''));
+          b.type = 'button';
+          b.setAttribute('aria-pressed', String(pick === z));
+          b.setAttribute('aria-label', `Size ${z} (${sp.usia}, LD ${sp.ld} cm, PB ${sp.pb} cm)`);
+          b.append(
+            el('span', '', z),
+            el('span', 'size-dim', `${sp.ld}×${sp.pb} cm`)
+          );
+          if (isSug) b.append(el('span', 'sug-badge', autoSize === z ? 'Auto' : 'Saran'));
+          b.onclick = () => {
+            beep(720, 1120);
+            pick = z;
+            renderUkuranUI();
+          };
+          return b;
+        }));
+      }
+
+      function ukuran() {
+        renderUkuranUI();
+      }
+
+      function handleMeasureInput() {
+        const tbVal = parseFloat($('inpTb').value);
+        const bbVal = parseFloat($('inpBb').value);
+        const prevAuto = autoSize;
+        autoSize = hitungUkuranOtomatis(tbVal, bbVal);
+        if (autoSize && (!pick || pick === prevAuto)) {
+          pick = autoSize;
+        }
+        renderUkuranUI();
+      }
+
+      $('inpTb').oninput = handleMeasureInput;
+      $('inpBb').oninput = handleMeasureInput;
+
+      function selesai() {
+        $('dName').textContent = done.nama;
+        $('dSize').textContent = done.ukuran;
+        const meta = [];
+        if (done.tb) meta.push('TB ' + done.tb + ' cm');
+        if (done.bb) meta.push('BB ' + done.bb + ' kg');
+        $('dMeta').textContent = meta.length ? 'Size Anak · ' + meta.join(' · ') : 'Size Anak';
+      }
+
+      $('redo').onclick = () => {
+        beep(520, 220);
+        pick = null;
+        autoSize = null;
+        $('inpTb').value = '';
+        $('inpBb').value = '';
+        renderUkuranUI();
+      };
+
+      $('ok').onclick = async () => {
+        const idx = murid.findIndex(x => x.id === sid);
+        if (idx < 0 || !pick) return;
+        $('ok').disabled = true;
+        const tbVal = parseFloat($('inpTb').value);
+        const bbVal = parseFloat($('inpBb').value);
+        const patch = {
+          ukuran: pick,
+          tb: Number.isFinite(tbVal) && tbVal > 0 ? tbVal : null,
+          bb: Number.isFinite(bbVal) && bbVal > 0 ? bbVal : null,
+          waktu: Date.now()
+        };
+        murid[idx] = { ...murid[idx], ...patch };
+        done = { ...murid[idx] };
+        saveLocal();
+        beep(523, 659, 784, 1047);
+        go('s4');
+        await postToSheet({ action: 'updateMurid', id: done.id, data: patch });
+      };
+
+      $('finish').onclick = () => {
+        beep(720, 1120);
+        go('s2');
+      };
+
+      $('back').onclick = () => {
+        beep(720, 1120);
+        go(scr === 's3' ? 's2' : 's1');
+      };
+
+      $('sfx').onclick = () => {
+        sound = !sound;
+        $('sfx').textContent = sound ? '🔊 SFX' : '🔇 Senyap';
+        $('sfx').setAttribute('aria-pressed', String(sound));
+        if (sound) beep(720, 1120);
+      };
+
+      // Akses Admin tersembunyi: ketuk 4x S.A.T.U Islamic School (senyap & tanpa flash)
+      $('schoolTrigger').addEventListener('click', () => {
+        schoolTapCount += 1;
+        clearTimeout(schoolTapTimer);
+        if (schoolTapCount >= 4) {
+          schoolTapCount = 0;
+          $('modal').hidden = false;
+          $('pin').value = '';
+          $('pinErr').textContent = '';
+          $('pin').focus();
+          return;
+        }
+        schoolTapTimer = setTimeout(() => {
+          schoolTapCount = 0;
+        }, 1600);
+      });
+
+      $('cancel').onclick = () => {
+        $('modal').hidden = true;
+      };
+
+      $('gate').onsubmit = e => {
+        e.preventDefault();
+        if ($('pin').value !== pin) {
+          $('pinErr').textContent = 'PIN salah.';
+          return;
+        }
+        $('modal').hidden = true;
+        go('adm');
+        syncFromSheet(true);
+      };
+
+      function yakin(key, label, act) {
+        const b = el('button', 'btn danger', confirmKey === key ? 'Yakin?' : label);
+        b.type = 'button';
+        b.onclick = async () => {
+          if (confirmKey !== key) {
+            confirmKey = key;
+            return admin();
+          }
+          confirmKey = null;
+          await act();
+          admin();
+        };
+        return b;
+      }
+
+      const urut = a => [...a].sort((x, y) => Number(x.kelas) - Number(y.kelas) || x.nama.localeCompare(y.nama, 'id'));
+      const terpilih = () => urut(murid).filter(m =>
+        (!$('fk').value || String(m.kelas) === $('fk').value) &&
+        (!$('fs').value || Boolean(m.ukuran) === ($('fs').value === '1')) &&
+        m.nama.toLowerCase().includes($('fq').value.trim().toLowerCase())
+      );
+
+      function rekap() {
+        const a = murid.filter(m => !$('fk').value || String(m.kelas) === $('fk').value);
+        const blok = (j, judul) => judul + '\n' + (
+          SIZES.map(z => [z, a.filter(m => m.jk === j && m.ukuran === z).length])
+            .filter(x => x[1])
+            .map(x => '- Size ' + x[0] + ': ' + x[1] + ' pcs')
+            .join('\n') || '- belum ada'
+        );
+        const kosong = urut(a).filter(m => !m.ukuran);
+        return 'REKAP UKURAN KAOS' + ($('fk').value ? ' KELAS ' + $('fk').value : '') +
+          '\n\n' + blok('L', 'Laki-laki (lengan pendek)') +
+          '\n\n' + blok('P', 'Perempuan (lengan panjang)') +
+          '\n\nTotal terisi: ' + isi(a) + ' dari ' + a.length +
+          (kosong.length ? '\nBelum mengisi: ' + kosong.map(m => m.nama).join(', ') : '');
+      }
+
+      function admin() {
+        updateCloudBadge();
+        const n = murid.length;
+        const s = isi(murid);
+        $('stats').replaceChildren(...[
+          ['Total murid', n],
+          ['Sudah mengisi', s],
+          ['Belum mengisi', n - s],
+          ['Persentase', (n ? Math.round((s / n) * 100) : 0) + '%']
+        ].map(([t, v]) => {
+          const c = el('div', 'card');
+          c.append(el('span', 'mut', t), el('b', '', String(v)));
+          return c;
+        }));
+
+        const rows = terpilih();
+        $('tb').replaceChildren(...rows.map((m, i) => {
+          const tr = el('tr');
+          const tbBb = (m.tb || m.bb)
+            ? `${m.tb ? m.tb + ' cm' : '-'} / ${m.bb ? m.bb + ' kg' : '-'}`
+            : '–';
+          [
+            i + 1,
+            m.nama,
+            'Kelas ' + m.kelas,
+            m.jk,
+            tbBb,
+            m.ukuran ? 'Size ' + m.ukuran : 'Belum',
+            m.ukuran ? fWaktu(m.waktu) : '–'
+          ].forEach(v => tr.append(el('td', '', String(v))));
+
+          const td = el('td');
+          const r = el('div', 'row');
+          r.style.flexWrap = 'nowrap';
+          if (m.ukuran) {
+            r.append(yakin('b' + m.id, 'Batalkan', async () => {
+              const idx = murid.findIndex(x => x.id === m.id);
+              if (idx >= 0) {
+                murid[idx] = { ...murid[idx], ukuran: '', tb: null, bb: null, waktu: 0 };
+                saveLocal();
+                await postToSheet({
+                  action: 'updateMurid',
+                  id: m.id,
+                  data: { ukuran: '', tb: null, bb: null, waktu: 0 }
+                });
+              }
+            }));
+          }
+          r.append(yakin('h' + m.id, 'Hapus', async () => {
+            murid = murid.filter(x => x.id !== m.id);
+            saveLocal();
+            await postToSheet({ action: 'deleteMurid', id: m.id });
+          }));
+          td.append(r);
+          tr.append(td);
+          return tr;
+        }));
+
+        if (!rows.length) {
+          const tr = el('tr');
+          const td = el('td', 'mut', 'Tidak ada data untuk pilihan ini.');
+          td.colSpan = 8;
+          tr.append(td);
+          $('tb').append(tr);
+        }
+
+        $('txt').value = rekap();
+        $('resetRow').replaceChildren(
+          yakin('reset', 'Reset semua ukuran', async () => {
+            murid = murid.map(m => ({ ...m, ukuran: '', tb: null, bb: null, waktu: 0 }));
+            saveLocal();
+            await postToSheet({ action: 'resetUkuran' });
+            toast('Semua ukuran berhasil direset.');
+          }),
+          el('span', 'mut', 'Salin atau export rekap terlebih dahulu.')
+        );
+      }
+
+      const opsi = (v, t) => {
+        const o = el('option', '', t);
+        o.value = String(v);
+        return o;
+      };
+
+      $('fk').append(opsi('', 'Semua kelas'), ...[1, 2, 3, 4, 5, 6].map(k => opsi(k, 'Kelas ' + k)));
+      $('ak').append(...[1, 2, 3, 4, 5, 6].map(k => opsi(k, 'Kelas ' + k)));
+      $('fk').onchange = $('fs').onchange = $('fq').oninput = admin;
+
+      $('copy').onclick = () => {
+        $('txt').select();
+        try {
+          document.execCommand('copy');
+          toast('Rekap tersalin ke clipboard.');
+        } catch (e) {
+          toast('Teks sudah dipilih, silakan salin manual.');
+        }
+      };
+
+      const sel = v => {
+        let t = String(v ?? '');
+        if (/^[=+\-@]/.test(t)) t = "'" + t;
+        return '"' + t.replace(/"/g, '""') + '"';
+      };
+
+      $('csv').onclick = () => {
+        const rows = [
+          ['Kelas', 'Nama Murid', 'L/P', 'TB (cm)', 'BB (kg)', 'Ukuran', 'Waktu'],
+          ...terpilih().map(m => [
+            m.kelas,
+            m.nama,
+            m.jk,
+            m.tb ?? '',
+            m.bb ?? '',
+            m.ukuran || 'Belum',
+            m.ukuran ? fWaktu(m.waktu) : ''
+          ])
+        ];
+        const csvContent = '\uFEFF' + rows.map(r => r.map(sel).join(';')).join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Rekap Ukuran Kaos.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        toast('File CSV diunduh.');
+      };
+
+      $('add').onclick = async () => {
+        const list = $('an').value
+          .split('\n')
+          .map(t => t.trim().slice(0, 60))
+          .filter(Boolean);
+        if (!list.length) return toast('Isi nama murid dulu.');
+        const kls = Number($('ak').value);
+        const jk = $('aj').value;
+        const defaultSaran = kls === 1 ? ['S'] : kls === 2 ? ['S', 'M'] : ['M', 'L'];
+        const items = list.map((nama, i) => ({
+          id: 'm-' + Date.now() + '-' + i,
+          kelas: kls,
+          nama,
+          jk,
+          saran: defaultSaran,
+          ukuran: '',
+          tb: null,
+          bb: null,
+          waktu: 0
+        }));
+        murid = murid.concat(items);
+        saveLocal();
+        $('an').value = '';
+        admin();
+        toast(items.length + ' murid ditambahkan.');
+        await postToSheet({ action: 'addMuridList', items });
+      };
+
+      $('syncGs').onclick = async () => {
+        $('syncGs').disabled = true;
+        await syncFromSheet(false);
+        $('syncGs').disabled = false;
+        admin();
+      };
+
+      $('setPin').onclick = async () => {
+        const v = $('pinBaru').value.trim();
+        if (!/^\d{4,6}$/.test(v)) return toast('PIN harus 4 sampai 6 angka.');
+        pin = v;
+        saveLocal();
+        $('pinBaru').value = '';
+        toast('PIN berhasil diganti.');
+        await postToSheet({ action: 'setPin', pin: v });
+      };
+
+      // Inisialisasi awal
+      loadLocal();
+      render();
+      syncFromSheet(true);
+    })();
+  </script>
+</body>
+</html>
